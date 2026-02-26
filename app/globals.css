@@ -1,13 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap");
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page-bg: #1c1e26;
+  --card-bg: #f7f7f8;
+  --text-light: #e8eaed;
+  --text-muted: #9aa0a6;
+  --text-dark: #333333;
+  --text-blue: #50668f;
+  --text-heading: #283c64;
+  --critical: #e74c3c;
+  --primary-blue: #007bff;
+  --primary-blue-dark: #2c3e50;
+  --primary-blue-light: #4a76a8;
+  --gradient-btn-from: #8ca3bf;
+  --gradient-btn-to: #a6c4e0;
+  --gradient-cta-from: #2c3e50;
+  --gradient-cta-to: #4a76a8;
+  --green-badge: #28a745;
+  --green-light: #99e699;
+  --green-highlight: #4caf50;
+  --gauge-red: #e75b49;
+  --gauge-orange: #ff8c66;
+  --progress-red: #ff6b6b;
+  --progress-green: #4caf50;
+  --border-light: #e0e0e0;
+  --border-input: #cccccc;
+  --potential-bg: #e0f2f7;
+  --potential-text: #2b6cb0;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-urbanist: "Urbanist", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html,
@@ -17,17 +49,15 @@ body {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-light);
+  /* background: var(--page-bg); */
+  font-family: var(--font-urbanist);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.font-inter {
+  font-family: var(--font-inter);
 }
 
 a {
@@ -35,8 +65,19 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+input,
+button {
+  font-family: inherit;
+}
+
+.font-weight-400{
+  font-weight: 400;
+}
+
+.font-weight-700{
+  font-weight: 700;
+}
+
+.justify-content-between{
+  justify-content: space-between;
 }

@@ -1,141 +1,830 @@
+/* ---------- Page & layout ---------- */
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
   min-height: 100vh;
+  padding: 24px 20px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
   gap: 16px;
-  font-size: 14px;
+  margin-bottom: 28px;
+  flex-direction: column;
 }
 
-.ctas a {
+.headerContent{
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  margin-top: 30px;
+  width: 100%;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
+@media (max-width: 768px) {
+  .headerContent{
+    flex-direction: column;
+  }
+}
+.headerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.greeting {
+  /* font-size: clamp(1.5rem, 4vw, 2rem); */
+  font-size: 1.75rem;
+  /* font-weight: 600; */
+  color: rgba(41, 79, 124, 1);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.subGreeting {
+  font-size: 1.4rem;
+  color: rgba(41, 79, 124, 1);
+  line-height: 1.4;
+  /* max-width: 420px; */
+}
+
+.verifiedBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 80px;
+  border: none;
+  /* border: 1px solid var(--border-light); */
+  background: rgba(226, 255, 226, 1);
+  color: rgba(9, 131, 9, 1);
+  font-size: 1.1rem;
+  font-weight: 400;
+  /* cursor: pointer; */
+  white-space: nowrap;
+}
+
+.checkIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--green-highlight);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ---------- Overview (two cards) ---------- */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 24px;
+  margin-bottom: 36px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0px 0px 15px 0px rgba(74, 144, 226, 0.5);
+
+}
+
+/* .rightCard {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+} */
+
+/* ---------- Score card & gauge ---------- */
+.scoreCard {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 28px 24px 32px;
+}
+
+.gaugeWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gaugeTooltip {
+  position: absolute;
+  top: 4px;
+  right: -8px;
+  transform: translateY(-100%);
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-size: 0.8125rem;
+  color: #2c3e50;
+  line-height: 1.4;
+  max-width: 220px;
+  z-index: 1;
+}
+
+.gaugeTooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  right: 28px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: rotate(45deg);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* SVG-based 270° gauge (dynamic score) */
+.gaugeSvgWrap {
+  position: relative;
+  width: 200px;
+  height: 140px;
+  margin-bottom: 4px;
+  overflow: visible;
+}
+
+.gaugeSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gaugeTrackSvg {
+  stroke: #e8e8e8;
+}
+
+.gaugeFillSvg {
+  transition: stroke-dasharray 0.5s ease;
+}
+
+.gaugeTargetLine {
+  stroke: #5a6c7d;
+  stroke-linecap: round;
+}
+
+.gaugeTargetTriangle {
+  fill: #5a6c7d;
+}
+
+.gaugeCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gaugeScoreWrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.gaugeScore {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #e95d56;
+  line-height: 1.1;
+  display: block;
+}
+
+.gaugeScoreUnderline {
+  display: block;
+  height: 3px;
+  background: #4a90e2;
+  border-radius: 2px;
+  margin-top: 2px;
+  width: 110%;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gaugeLabel {
+  font-size: 0.8125rem;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.gaugePeers {
+  font-size: 0.8125rem;
+  color: #6c7a89;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.goodScore {
+  color: #6aa84f !important;
+}
+
+/* ---------- Right card: Financial independence + breakdown ---------- */
+.rightCard {
+  /* background: var(--card-bg); */
+  border-radius: 10px;
+  /* box-shadow: var(--shadow-card); */
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: rgba(41, 79, 124, 1);
+  margin-bottom: 14px;
+}
+
+.trajectoryCardWrap {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(74, 144, 226, 0.35);
+  box-shadow: 0 2px 12px rgba(74, 144, 226, 0.12);
+  background: #fff;
+  overflow: visible;
+  width: 100%;
+  max-width: 450px;
+}
+
+.trajectoryRow {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.trajectoryCard {
+  flex: 1;
+  min-width: 140px;
+  background: #fff;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.trajectoryCard:first-child {
+  border-radius: 15px 0 0 15px;
+}
+
+.trajectoryCard.potentialCard {
+  border-radius: 0 15px 15px 0;
+  background: #e8f4fc;
+}
+
+.trajectoryLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(130, 130, 130, 1);
+  letter-spacing: 1px;
+}
+
+.trajectoryValue {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: rgba(97, 97, 97, 1);
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.trajectorySub {
+  font-size: 0.75rem;
+  color: rgba(124, 124, 124, 1);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 1px;
+  /* max-width: 140px; */
+}
+
+.potentialCard .trajectoryLabel
+{
+  color: rgba(48, 126, 217, 1);
+}
+
+.potentialCard .trajectoryValue {
+  color: rgba(41, 79, 124, 1);
+}
+
+.potentialCard .trajectorySub {
+  color: rgba(41, 79, 124, 1);
+}
+
+.soonerBadge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 16px 6px 18px;
+  background: #16a34a;
+  color: #fff;
+
+  font-size: 0.6rem;
+  font-family: var(--font-inter);
+  font-weight: 700;
+
+  white-space: nowrap;
+  border-radius: 20px 0 0 20px;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+
+  position: absolute; /* important */
+}
+
+.soonerBadge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -12px;
+  width: 12px;
+  height: 100%;
+  background: #16a34a;
+
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.breakdownGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 20px;
+}
+
+.breakdownItem {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.breakdownHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.breakdownLabel {
+  font-size: 1rem;
+  color: rgba(41, 79, 124, 1);
+  font-weight: 700;
+}
+
+.breakdownScore {
+  font-size: 0.9rem;
+  color: rgba(41, 79, 124, 1);
+  font-weight: 300;
+}
+
+.breakdownBar {
+  height: 16px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.breakdownBarFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--progress-red),
+    #ffa94d,
+    var(--progress-green)
+  );
+  transition: width 0.4s ease;
+}
+
+/* ---------- Roadmap ---------- */
+.roadmap {
+  margin-top: 8px;
+  border-radius: 20px;
+  box-shadow: 0px 0px 15px 0px rgba(74, 144, 226, 0.5);
+  padding: 20px;
+}
+
+.roadmapTitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: rgba(41, 79, 124, 1);
+  margin-bottom: 20px;
+}
+
+.roadmapCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ---------- Step cards ---------- */
+.stepCard {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid rgba(221, 221, 221, 1);
+  height: 100%;
+}
+.stepCard.active{
+  border: 1px solid rgba(41, 79, 124, 1);
+
+}
+.bottomSection {
+  margin-top: auto;
+}
+.stepLabel {
+  font-size: 0.75rem;
+  color: #999;
+  font-weight: 500;
+}
+
+.stepCritical {
+  color: rgba(255, 0, 0, 1);
+  font-weight: 600;
+}
+
+.stepTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  line-height: 1.3;
+  font-family: var(--font-inter);
+  color: rgba(55, 78, 106, 1);
+}
+
+.stepDesc {
+  font-size: 0.75rem;
+  color: rgba(55, 78, 106, 1);
+  font-family: var(--font-inter);
+font-weight: 400;
+  line-height: 1.5;
+}
+
+.commitText {
+  font-size: 0.875rem;
+  color: var(--text-dark);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.amountHighlight {
+  background: rgba(210, 227, 247, 0.5);
+  color: rgba(41, 79, 124, 1);
+  padding: 4px;
+  border-radius: 4px;
+  /* border-bottom: 1px solid var(--primary-blue); */
+}
+
+.amountRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.amountBtn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(217, 217, 217, 1);
+  background: #fff;
+  color: #666;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.amountBtnActive {
+  border-color: rgba(41, 79, 124, 1);
+  color: rgba(54, 54, 54, 1);
+  background: rgba(230, 242, 255, 1);
+}
+
+.amountInput {
+  padding: 8px 8px 8px 0px;
+  border: none;
+  border-bottom: 1px solid rgba(41, 79, 124, 1);
+  background: transparent;
+  color: var(--text-dark);
+  font-size: 0.75rem;
+  min-width: 120px;
+  outline: none;
+}
+
+.amountInput::placeholder {
+  color: rgba(129, 129, 129, 1);
+}
+
+.fundsTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+.fundCards {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.fundCard {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+}
+
+.fundCardActive {
+  border-color: rgba(41, 79, 124, 1);
+  position: relative;
+  padding-right: 40px;
+  background: rgba(230, 242, 255, 1);
+}
+
+.fundLogo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.fundLogo[data-fund="hdfc"] {
+  background: #c0392b;
+}
+
+.fundLogo[data-fund="bandhan"] {
+  background: linear-gradient(135deg, #e67e22, #d35400);
+}
+
+.fundInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fundName {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(54, 54, 54, 1);
+}
+
+.fundReturn {
+  font-size: 0.6rem;
+  color: rgba(0, 186, 0, 1);
+  font-weight: 500;
+}
+
+.fundArrow {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: rgba(41, 79, 124, 1);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  /* width: 320px; */
+  margin: 8px 0 4px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #294F7C 0%, #4B90E2 100%);
+  font-family: var(--font-inter);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.ctaBtnLocked {
+  background: linear-gradient(
+    90deg,
+    var(--gradient-btn-from),
+    var(--gradient-btn-to)
+  );
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.ptsBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: #fff;
+  color: rgba(0, 186, 0, 1);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  margin-left: 4px;
+  font-family: var(--font-urbanist);
+}
+
+.ptsBadgeLight {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(248, 250, 252, 1);
+  color: rgba(0, 186, 0, 1);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  margin-left: 4px;
+}
+
+.expressSetup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: rgba(41, 79, 124, 1);
+  font-family: var(--font-inter);
+  
+}
+
+.lightningIcon {
+  font-size: 1rem;
+}
+
+.lockText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 10px;
+  font-family: var(--font-inter);
+font-weight: 400;
+}
+
+.lockIcon {
+  font-size: 0.875rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .overview {
+    grid-template-columns: 1fr;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .scoreCard {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .roadmapCards {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmapCards .stepCard:first-child {
+    max-width: 640px;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
+@media (max-width: 768px) {
   .page {
-    --background: #000;
-    --foreground: #000;
+    padding: 16px 14px 32px;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .verifiedBtn {
+    align-self: flex-start;
+  }
+
+  .overview {
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .scoreCard,
+  .rightCard {
+    padding: 20px 18px 24px;
+  }
+
+  .gaugeSvgWrap {
+    width: 160px;
+    height: 112px;
+  }
+
+  .gaugeScore {
+    font-size: 2.25rem;
+  }
+
+  .gaugeTooltip {
+    max-width: 180px;
+    font-size: 0.75rem;
+    padding: 8px 12px;
+  }
+
+  .trajectoryRow {
+    flex-direction: column;
+  }
+
+  .trajectoryCard:first-child {
+    border-radius: 15px 15px 0 0;
+  }
+
+  .trajectoryCard.potentialCard {
+    border-radius: 0 0 15px 15px;
+  }
+
+  .soonerBadge {
+    top: 50%;
+  }
+
+  .breakdownGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stepCard {
+    padding: 20px 16px 24px;
+  }
+
+  .amountRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .amountBtn,
+  .amountInput {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .fundCards {
+    flex-direction: column;
+  }
+
+  .fundCard {
+    min-width: 0;
+  }
+
+  .ctaBtn {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .breakdownGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .gaugeSvgWrap {
+    width: 140px;
+    height: 98px;
+  }
+
+  .gaugeScore {
+    font-size: 2rem;
   }
 }
